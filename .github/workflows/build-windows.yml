@@ -1,0 +1,59 @@
+name: Build Windows preview
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "medstats_local/**"
+      - "scripts/build_windows_release.py"
+      - "assets/icon/**"
+      - "sample_data/**"
+      - "tests/**"
+      - "requirements.txt"
+      - "pyproject.toml"
+      - ".github/workflows/build-windows.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  windows-x64:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          architecture: "x64"
+          cache: pip
+
+      - name: Install build dependencies
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt "pyinstaller>=6.15,<7"
+
+      - name: Run automated tests
+        shell: pwsh
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: python -m unittest discover -s tests -v
+
+      - name: Build and self-test Windows package
+        shell: pwsh
+        run: python scripts/build_windows_release.py
+
+      - name: Upload Windows preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: MedStudy-Local-Windows-x86_64
+          path: |
+            release/v*/MedStudy-Local-*-Windows-x86_64.zip
+            release/v*/SHA256SUMS-windows.txt
+            release/v*/build-manifest-windows.json
+          if-no-files-found: error
+          retention-days: 30

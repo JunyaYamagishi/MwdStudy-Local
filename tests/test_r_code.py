@@ -64,6 +64,8 @@ class RCodeGeneratorTests(unittest.TestCase):
                         ["Rscript", "--vanilla", "-e", f"parse(file={str(script)!r})"],
                         capture_output=True,
                         text=True,
+                        encoding="utf-8",
+                        errors="replace",
                         timeout=30,
                         check=False,
                     )
@@ -97,6 +99,8 @@ class RCodeGeneratorTests(unittest.TestCase):
                 ["Rscript", "--vanilla", str(script)],
                 capture_output=True,
                 text=True,
+                encoding="utf-8",
+                errors="replace",
                 timeout=60,
                 check=False,
             )
@@ -139,6 +143,8 @@ class RCodeGeneratorTests(unittest.TestCase):
                         ["Rscript", "--vanilla", str(script)],
                         capture_output=True,
                         text=True,
+                        encoding="utf-8",
+                        errors="replace",
                         timeout=60,
                         check=False,
                     )

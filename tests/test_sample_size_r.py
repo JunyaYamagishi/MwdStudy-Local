@@ -49,6 +49,8 @@ class SampleSizeRCodeTests(unittest.TestCase):
                     cwd=root,
                     text=True,
                     capture_output=True,
+                    encoding="utf-8",
+                    errors="replace",
                     check=False,
                 )
                 self.assertEqual(completed.returncode, 0, completed.stderr)

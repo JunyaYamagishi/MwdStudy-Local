@@ -49,7 +49,10 @@ class LocalLLMSecurityAndConversationTests(unittest.TestCase):
             store.save(settings)
 
             self.assertEqual(store.load(), settings)
-            self.assertEqual(path.stat().st_mode & 0o777, 0o600)
+            # WindowsはPOSIXの600を表現せず、ユーザープロファイルのACLを使う。
+            # POSIX環境では従来どおり所有者だけが読書きできることを確認する。
+            if os.name != "nt":
+                self.assertEqual(path.stat().st_mode & 0o777, 0o600)
             saved = json.loads(path.read_text(encoding="utf-8"))
             self.assertNotIn("password", saved)
             self.assertNotIn("token", saved)
@@ -83,7 +86,8 @@ class LocalLLMSecurityAndConversationTests(unittest.TestCase):
                 stderr="",
             ),
         ]
-        provider = OllamaCLIProvider(Path("/private/tmp/fake-ollama"))
+        fake_executable = Path("/private/tmp/fake-ollama")
+        provider = OllamaCLIProvider(fake_executable)
 
         answer = provider.generate("qwen3.5:9b", "研究設計を説明して")
 
@@ -93,7 +97,7 @@ class LocalLLMSecurityAndConversationTests(unittest.TestCase):
         self.assertEqual(
             generation.args[0],
             [
-                "/private/tmp/fake-ollama",
+                str(fake_executable),
                 "run",
                 "qwen3.5:9b",
                 "--think=false",

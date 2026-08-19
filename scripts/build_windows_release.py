@@ -83,6 +83,8 @@ def run_bundled_self_test(
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         text=True,
+        encoding="utf-8",
+        errors="replace",
         timeout=240,
     )
     if completed.returncode != 0 or not output_path.is_file():

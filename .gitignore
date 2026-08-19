@@ -1,0 +1,28 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+.DS_Store
+
+.venv/
+venv/
+build/
+dist/
+release/
+*.spec
+
+# 使用中のDB・バックアップ・実患者データはリポジトリに入れない
+*.sqlite3
+*.db
+*.msbackup
+*.msproj
+results/
+local_backups/
+logs/
+
+# 人工サンプル以外の一般データは追跡しない
+*.xlsx
+*.xlsm
+*.csv
+!sample_data/*.csv

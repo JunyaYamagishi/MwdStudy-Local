@@ -19,6 +19,7 @@ class WindowsDistributionDefinitionTests(unittest.TestCase):
             '"--distribution-self-test"',
             '"--distribution-ui-self-test"',
             "Windows-x86_64.zip",
+            'reconfigure(encoding="utf-8", errors="replace")',
         ):
             with self.subTest(expected=expected):
                 self.assertIn(expected, builder)

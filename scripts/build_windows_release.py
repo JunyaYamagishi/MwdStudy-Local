@@ -32,6 +32,14 @@ RUNTIME_PACKAGES = [
 ]
 
 
+def configure_console_encoding() -> None:
+    """Windowsの英語ロケールでも日本語の進捗表示を安全に出力する。"""
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if callable(reconfigure):
+            reconfigure(encoding="utf-8", errors="replace")
+
+
 def run(command: list[str], *, env: dict[str, str] | None = None) -> None:
     print("+ " + " ".join(command), flush=True)
     subprocess.run(command, check=True, cwd=ROOT, env=env)
@@ -273,4 +281,5 @@ def main() -> None:
 
 
 if __name__ == "__main__":
+    configure_console_encoding()
     main()
